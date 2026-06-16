@@ -1,0 +1,121 @@
+:root {
+  --bg: #0f1115;
+  --panel: #1a1d24;
+  --accent: #4f9dff;
+  --text: #e6e8ec;
+  --muted: #9aa0ab;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header, footer {
+  text-align: center;
+  padding: 20px 16px;
+}
+
+header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+main { padding: 0 16px 24px; }
+
+.stage {
+  display: flex;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.video-wrap {
+  position: relative;
+  width: 640px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#webcam, #overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 거울 모드 */
+  transform: scaleX(-1);
+}
+
+.status {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 8px 12px;
+  background: rgba(0,0,0,0.55);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.panel {
+  width: 300px;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+button.primary:disabled { opacity: 0.5; cursor: default; }
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.gesture-name { font-size: 1.4rem; font-weight: 700; }
+.gesture-score { font-size: 0.85rem; color: var(--muted); }
+
+.demo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 140px;
+  border-radius: 12px;
+  background: #2a2f3a;
+  transition: all 0.25s ease;
+}
+.demo-box #demoEmoji { font-size: 2.5rem; }
+.demo-box #demoText { font-size: 0.9rem; color: var(--muted); }
+
+.legend { list-style: none; margin: 0; padding: 0; font-size: 0.8rem; color: var(--muted); }
+.legend li { padding: 3px 0; }
+.legend b { color: var(--text); }
+
+.counter { font-size: 0.95rem; font-weight: 600; }
+
+footer small { color: var(--muted); }

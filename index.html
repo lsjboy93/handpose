@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹 제스쳐 인식 PoC</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>웹 제스쳐 인식 PoC</h1>
+    <p class="subtitle">브라우저 카메라로 손 제스쳐를 인식하고 화면 동작을 트리거합니다.</p>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="video-wrap">
+        <!-- 카메라 영상 -->
+        <video id="webcam" autoplay playsinline></video>
+        <!-- 손 랜드마크 오버레이 -->
+        <canvas id="overlay"></canvas>
+        <div id="status" class="status">카메라 시작 버튼을 눌러주세요.</div>
+      </div>
+
+      <aside class="panel">
+        <button id="startBtn" class="primary">카메라 시작</button>
+
+        <div class="detected">
+          <span class="label">인식된 제스쳐</span>
+          <div id="gestureName" class="gesture-name">—</div>
+          <div id="gestureScore" class="gesture-score"></div>
+        </div>
+
+        <!-- 제스쳐로 트리거되는 UI 데모 타겟 -->
+        <div class="demo">
+          <span class="label">동작 데모</span>
+          <div id="demoBox" class="demo-box">
+            <span id="demoEmoji">🖐️</span>
+            <span id="demoText">손을 보여주세요</span>
+          </div>
+        </div>
+
+        <ul class="legend">
+          <li><b>Open_Palm</b> (보) → 박스 색 변경</li>
+          <li><b>Closed_Fist</b> (주먹) → 박스 축소</li>
+          <li><b>Thumb_Up</b> (엄지척) → 👍 카운트 증가</li>
+          <li><b>Victory</b> (브이) → 박스 회전</li>
+          <li><b>Pointing_Up</b> (검지) → 박스 확대</li>
+        </ul>
+
+        <div class="counter">👍 카운트: <span id="likeCount">0</span></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <small>모든 처리는 브라우저(클라이언트)에서 실행되며, 영상은 서버로 전송되지 않습니다.</small>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
